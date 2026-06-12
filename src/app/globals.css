@@ -1,7 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* styles.css */
 @keyframes dot-blink {
     0%, 20% {
       opacity: 1;

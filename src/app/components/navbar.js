@@ -1,24 +1,50 @@
+import { ImageUp, Mic, Sparkles } from "lucide-react";
+import Link from "next/link";
+
 export default function Navbar() {
   return (
-    <div className="h-14">
-      <div className="flex text-[#E8EAED]  relative p-4">
-        <div className="flex gap-4 absolute ">
-          <a className="hover:underline cursor-pointer text-sm text-[#E8E8E8]">About</a>
-          <a className="hover:underline cursor-pointer text-sm text-[#E8E8E8]"> Store</a>
-        </div>
-        <div className="flex gap-4 absolute right-0 mr-4">
-          <a className="hover:underline cursor-pointer text-xs pt-2 text-[#FFFFFF]">Gmail</a>
-          <a className="hover:underline cursor-pointer text-xs pt-2 text-[#FFFFFF]">Images</a>
-          <div className="flex items-center justify-center rounded-full h-8 w-8 relative hover:bg-[#444746]">
-            <img className="h-4 w-4  cursor-pointer" src="drawer-icon-removebg-preview.png"></img>
-          </div>
-          <div className="flex items-center justify-center rounded-full h-5 w-8 relative hover:bg-[#444746] pt-2">
-            <div className="w-8 h-8 bg-[#F4511E] rounded-full flex items-center justify-center text-sm">
-              P
-            </div>{" "}
-          </div>
-        </div>
+    <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 text-slate-100 sm:px-8">
+      <Link href="/" className="flex items-center gap-3" aria-label="SearchVerse home">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-400/10 text-blue-300 shadow-lg">
+          <Sparkles className="h-5 w-5" />
+        </span>
+        <span className="text-xl font-semibold">
+          SearchVerse
+        </span>
+      </Link>
+
+      <nav className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 p-1 text-sm text-slate-300 backdrop-blur sm:flex">
+        <a
+          href="#visual-search"
+          className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white"
+        >
+          Visual
+        </a>
+        <a
+          href="#features"
+          className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white"
+        >
+          Features
+        </a>
+      </nav>
+
+      <div className="flex items-center gap-2">
+        <Link
+          href="/microphone"
+          title="Open voice search"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:border-blue-300/30 hover:text-blue-200"
+        >
+          <Mic className="h-4 w-4" />
+        </Link>
+        <Link
+          href="/googlelens"
+          title="Open visual search"
+          className="hidden h-10 items-center gap-2 rounded-full bg-blue-500 px-4 text-sm font-semibold text-white shadow-lg transition hover:bg-blue-400 sm:flex"
+        >
+          <ImageUp className="h-4 w-4" />
+          Lens
+        </Link>
       </div>
-    </div>
+    </header>
   );
 }

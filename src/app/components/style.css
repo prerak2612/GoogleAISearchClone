@@ -1,0 +1,72 @@
+.handwritten-heading {
+  font-family: "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Sans MS",
+    cursive;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+
+.your-way-mark {
+  position: relative;
+  filter: drop-shadow(0 0 18px rgba(96, 165, 250, 0.22));
+}
+
+.your-way-mark::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.2) 8%,
+    rgba(96, 165, 250, 0.9) 48%,
+    rgba(59, 130, 246, 0.35) 88%,
+    transparent
+  );
+  border-radius: 999px;
+  bottom: -0.05em;
+  content: "";
+  height: 0.08em;
+  left: 0.08em;
+  position: absolute;
+  transform: rotate(-3deg);
+  width: 88%;
+}
+
+.feature-tile::after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0)
+  );
+  content: "";
+  height: 1px;
+  left: 18px;
+  position: absolute;
+  right: 18px;
+  top: 0;
+}
+
+.feature-tile-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.upload-shell {
+  background:
+    radial-gradient(circle at 24% 18%, rgba(96, 165, 250, 0.11), transparent 31%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98) 55%, #000);
+}
+
+.upload-shell-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.image-preview-frame {
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 640px) {
+  .handwritten-heading {
+    font-size: clamp(3.9rem, 19vw, 5.8rem);
+  }
+}

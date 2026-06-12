@@ -1,375 +1,395 @@
 "use client";
-import "./style.css";
-import { Search, TrendingUp, X } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useContext, useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Brain,
+  CheckCircle2,
+  FileImage,
+  Globe2,
+  ImageUp,
+  Layers3,
+  Mic,
+  MonitorSmartphone,
+  Search,
+  Sparkles,
+  Upload,
+  Zap,
+} from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
-export default function Main() {
-  const [isFocused, setIsFocused] = useState(false);
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [lens, setLens] = useState(false);
-  const trendingSearches = [
-    "how to bake a cake",
-    "james webb telescope new discoveries",
-    "cricket world cup 2024 schedule",
-    "ai tools for productivity",
-    "christmas decoration ideas 2024",
-    "electric vehicle subsidies",
-    "best netflix series 2024",
-    "ios 18 release date",
-    "solar eclipse 2024 live stream",
-  ];
-  const [uploadedImage, setUploadedImage] = useState(null);
-  const [imageLink, setImageLink] = useState("");
-  const [search, setSearch] = useState("");
+const features = [
+  {
+    label: "01 / Query",
+    title: "Text Search",
+    description: "Fast, familiar search experience with clean results.",
+    icon: Search,
+    meta: "Keyboard-ready",
+    preview: "Search -> clean results",
+  },
+  {
+    label: "02 / Voice",
+    title: "Voice Search",
+    description: "Speak naturally and instantly search through voice input.",
+    icon: Mic,
+    meta: "Natural input",
+    preview: "Speak -> instant query",
+  },
+  {
+    label: "03 / Lens",
+    title: "Visual Search",
+    description: "Upload an image and discover related matches.",
+    icon: ImageUp,
+    meta: "Image-first",
+    preview: "Upload -> visual matches",
+  },
+  {
+    label: "04 / Model",
+    title: "AI Image Analysis",
+    description:
+      "TensorFlow.js understands image content and generates the top query.",
+    icon: Brain,
+    meta: "On-device scan",
+    preview: "TensorFlow.js -> top query",
+  },
+  {
+    label: "05 / Results",
+    title: "SearchAPI.io Results",
+    description:
+      "Fetch visually relevant related images quickly and accurately.",
+    icon: Globe2,
+    meta: "Related images",
+    preview: "SearchAPI.io -> image set",
+  },
+  {
+    label: "06 / Surface",
+    title: "Responsive UI",
+    description: "Built for desktop, tablet, and mobile experiences.",
+    icon: MonitorSmartphone,
+    meta: "Adaptive layout",
+    preview: "Desktop / tablet / mobile",
+  },
+];
 
+function SearchBar() {
+  const [query, setQuery] = useState("");
   const router = useRouter();
-  const handleFocus = () => {
-    setIsFocused(true);
-  };
 
-  const blurHandle = (e) => {
-    if (!e.currentTarget.contains(e.relatedTarget)) {
-      setIsFocused(false);
-    }
-  };
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmedQuery = query.trim();
 
-  const routeToMic = () => {
-    router.push("/microphone");
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (search !== "") {
-        fetch(`https://api.tvmaze.com/search/shows?q=${search}`)
-          .then((res) => {
-            return res.json();
-          })
-          .then((data) => {
-            setData(data);
-          })
-          .catch((err) => {
-            console.log(err, "err");
-          });
-      } else {
-        setData([]);
-      }
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [search]);
-
-  const handleGoogleSearch = async (text) => {
-    setLoading(true);
-    const res = await fetch(
-      `https://serpapi.com/search?engine=duckduckgo&q=${text}&api_key=e9d5ccb6650b9085b0bdd6883432d326f3c6cd675f1009138486523af97fa5e9`
-    );
-    const data = await res.json();
-    setMockSearchResults(data.organic_results);
-    setLoading(false);
-    router.push("/searchResult");
-  };
-
-  const handleFileUpload = (fileOrEvent) => {
-    let file;
-
-    if (fileOrEvent instanceof File) {
-      file = fileOrEvent;
-    } else {
-      file = fileOrEvent?.target?.files?.[0];
-    }
-
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64Image = reader.result;
-        console.log("Image Loaded:", base64Image);
-        setGoogleLens(base64Image);
-        router.push("/lens");
-      };
-      reader.readAsDataURL(file);
-    } else {
-      console.log("No file uploaded or invalid event.");
-    }
-  };
-
-  const handleFileChange = (e) => {
-    handleFileUpload(e);
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    handleFileUpload(file);
-  };
-
-  const handleSearchClick = () => {
-    if (imageLink) {
-      window.open(imageLink, "_blank");
+    if (trimmedQuery) {
+      window.location.href = `https://www.google.com/search?q=${encodeURIComponent(
+        trimmedQuery
+      )}`;
     }
   };
 
   return (
-    <>
-      {loading ? (
-        <div className="min-h-screen flex justify-center items-center">
-          <div className="flex items-center mb-20 space-x-2 text-white text-3xl">
-            <div className="relative w-16 h-16 border-t-4 border-blue-500 border-solid rounded-full animate-spin mb-4"></div>
-            <span>Loading...</span>
-          </div>
+    <form
+      onSubmit={handleSubmit}
+      className="premium-search-bar mx-auto mt-9 flex w-full max-w-3xl flex-col gap-3 border border-blue-300/20 bg-slate-950/55 p-2 backdrop-blur-xl transition hover:border-blue-300/35 sm:flex-row sm:items-center"
+    >
+      <div className="flex min-h-14 flex-1 items-center gap-3 px-3">
+        <Search className="h-5 w-5 shrink-0 text-slate-400" />
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Ask anything..."
+          className="h-12 w-full bg-transparent text-base text-slate-100 outline-none placeholder:text-slate-500"
+          aria-label="Search anything"
+        />
+      </div>
+
+      <div className="flex gap-2 px-1 pb-1 sm:px-0 sm:pb-0">
+        <button
+          type="button"
+          onClick={() => router.push("/microphone")}
+          title="Search by voice"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-blue-300/30 hover:bg-blue-500/10 hover:text-blue-200"
+        >
+          <Mic className="h-5 w-5" />
+        </button>
+        <Link
+          href="/googlelens"
+          title="Search by image"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-blue-300/30 hover:bg-blue-500/10 hover:text-blue-200"
+        >
+          <ImageUp className="h-5 w-5" />
+        </Link>
+        <button
+          type="submit"
+          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-500 px-5 text-sm font-semibold text-white shadow-xl transition hover:bg-blue-400 sm:flex-none"
+        >
+          Search
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function HeroSection() {
+  return (
+    <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-12 pt-16 text-center sm:pt-20 lg:pt-24">
+      <div className="inline-flex items-center gap-2 rounded-full border border-blue-300/15 bg-blue-300/10 px-4 py-2 text-sm text-blue-100/80 shadow-lg">
+        <Sparkles className="h-4 w-4 text-blue-300" />
+        Text, voice, and image search in one calm workspace
+      </div>
+
+      <h1 className="handwritten-heading mt-8 max-w-5xl text-6xl leading-none text-white sm:text-7xl md:text-8xl lg:text-9xl">
+        Search anything,{" "}
+        <span className="your-way-mark ml-0 mt-3 inline-block text-blue-400 sm:ml-5 sm:mt-0">
+          your way
+        </span>
+      </h1>
+
+      <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+        Text search. Voice input. Visual discovery powered by{" "}
+        <span className="font-semibold text-blue-300">TensorFlow.js</span> and{" "}
+        <span className="font-semibold text-blue-300">SearchAPI.io</span>.
+      </p>
+
+      <SearchBar />
+    </section>
+  );
+}
+
+function FeatureCard({ feature }) {
+  const Icon = feature.icon;
+
+  return (
+    <article className="feature-tile group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/70 p-5 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-blue-200/25 hover:bg-slate-950">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-blue-300/10 via-white/5 to-transparent opacity-80 transition duration-300 group-hover:opacity-100" />
+      <div className="feature-tile-grid pointer-events-none absolute inset-0 opacity-25" />
+
+      <div className="relative flex items-start justify-between gap-4">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200/15 bg-white/5 text-blue-200 shadow-inner">
+          <Icon className="h-5 w-5" />
         </div>
-      ) : (
-        <div className="text-[#E8EAED] relative mt-24 z-50">
-          <div className="relative min-h-[150px] h-[calc(100%-560px)] max-h-[290px] mt-3 flex justify-center items-center">
-            <img
-              className="w-auto md:h-[102px] h-20"
-              src="google2.png"
-              alt="Google Logo"
-            />
-          </div>
-          {lens ? (
-            <div
-              className={`flex z-20 text-[#E8EAED] flex-col justify-center items-center`}
-            >
-              <div
-                className={`md:w-[40rem] rounded-3xl bg-[#303134] py-4 px-6`}
-              >
-                <div className="flex justify-between items-center">
-                  <p className="font-semibold text-lg text-center flex-grow">
-                    Search any image with Google Lens
-                  </p>
-                  <button
-                    onClick={() => {
-                      setLens(false);
-                      setIsFocused(false);
-                      setUploadedImage(null);
-                      setImageLink("");
-                    }}
-                    className="font-thin text-2xl"
+        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-400">
+          {feature.meta}
+        </span>
+      </div>
+
+      <div className="relative mt-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-blue-200/60">
+          {feature.label}
+        </p>
+        <h3 className="mt-3 text-xl font-semibold text-slate-50">
+          {feature.title}
+        </h3>
+      </div>
+
+      <p className="relative mt-3 min-h-12 text-sm leading-6 text-slate-400">
+        {feature.description}
+      </p>
+
+      <div className="relative mt-6 rounded-2xl border border-white/10 bg-black/20 p-3 shadow-inner">
+        <div className="mb-3 flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-300/70" />
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-500/50" />
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-600/40" />
+        </div>
+        <div className="flex items-center justify-between gap-3 text-xs text-slate-400">
+          <span>{feature.preview}</span>
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-200/70" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function FeaturesSection() {
+  return (
+    <section id="features" className="mx-auto w-full max-w-6xl px-5 py-14">
+      <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-widest text-blue-300/80">
+            Core modes
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
+            One search layer for every input.
+          </h2>
+        </div>
+        <p className="max-w-md text-sm leading-6 text-slate-400">
+          A focused product surface for the features already inside the app.
+        </p>
+      </div>
+
+      <div className="rounded-3xl border border-white/10 bg-white/5 p-2 shadow-2xl">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <FeatureCard key={feature.title} feature={feature} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function UploadPreview() {
+  const pipeline = [
+    "TensorFlow.js scan",
+    "Query generated",
+    "Related images",
+  ];
+
+  return (
+    <section
+      id="visual-search"
+      className="mx-auto w-full max-w-6xl px-5 pb-20 pt-12"
+    >
+      <div className="upload-shell relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950 p-4 shadow-2xl">
+        <div className="pointer-events-none absolute right-12 top-8 h-40 w-40 rounded-full bg-blue-400/10 blur-3xl" />
+        <div className="upload-shell-grid pointer-events-none absolute inset-0 opacity-30" />
+
+        <div className="relative rounded-3xl border border-white/10 bg-slate-950/50 p-5 shadow-inner sm:p-8">
+          <div className="grid gap-8 lg:grid-cols-5 lg:items-center">
+            <div className="max-w-lg lg:col-span-2">
+              <p className="text-sm font-semibold uppercase tracking-widest text-blue-300/80">
+                Visual search preview
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
+                Upload an image. Let the search pipeline do the rest.
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-slate-400">
+                Visual search that feels direct: upload, classify, generate a
+                query, and pull related results.
+              </p>
+
+              <div className="mt-7 grid gap-3">
+                {pipeline.map((step, index) => (
+                  <div
+                    className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300"
+                    key={step}
                   >
-                    <X />
-                  </button>
-                </div>
-
-                <div
-                  className="md:h-80 h-48 rounded-md border-2 border-dotted border-[#37383a] bg-[#202124] mt-4 flex flex-col justify-between items-center space-y-4 p-4"
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={handleDrop}
-                >
-                  <div className="flex md:mt-20 mt-4 gap-4">
-                    <img
-                      src="picture.png"
-                      alt="Upload Icon"
-                      className="w-16 h-12"
-                    />
-                    <p className="text-gray-400 text-center mt-2 font-medium text-sm md:text-base">
-                      Drag an image here or{" "}
-                      <Link href="/googlelens">
-                        <label
-                          htmlFor="fileInput"
-                          className="text-blue-400 cursor-pointer hover:underline"
-                        >
-                          upload a file
-                        </label>
-                      </Link>
-                      <input
-                        type="file"
-                        id="fileInput"
-                        className="hidden"
-                        accept="image/*"
-                        onChange={(e) => handleFileChange(e)}
-                      />
-                    </p>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-blue-200/15 bg-blue-300/10 text-xs font-semibold text-blue-200">
+                      {index + 1}
+                    </span>
+                    {step}
                   </div>
-
-                  <div className="w-full flex flex-col items-center space-y-4">
-                    <div className="flex items-center justify-center w-full">
-                      <div className="flex-1 h-px bg-[#37383a]"></div>
-                      <span className="mx-4 text-gray-500 text-sm font-medium">
-                        OR
-                      </span>
-                      <div className="flex-1 h-px bg-[#37383a]"></div>
-                    </div>
-
-                    <div className="flex items-center w-[95%] space-x-2">
-                      <input
-                        type="text"
-                        placeholder="Paste image link"
-                        value={imageLink}
-                        onChange={(e) => setImageLink(e.target.value)}
-                        className="w-full px-4 py-2 bg-[#303134] text-gray-300 rounded-full placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-300"
-                      />
-                      <button
-                        className="px-4 py-2 bg-[#3c4043] text-blue-500 font-medium rounded-full hover:bg-[#4d5256]"
-                        onClick={handleSearchClick}
-                      >
-                        Search
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
-          ) : (
-            <div
-              className={`flex flex-col justify-center items-center  ${
-                isFocused ? "" : "space-y-4"
-              }`}
-              onFocus={handleFocus}
-              onBlur={blurHandle}
-              tabIndex={-1}
-            >
-              <div
-                className={`md:w-[40rem] flex-col ${
-                  isFocused ? "rounded-3xl" : "rounded-full"
-                } ${
-                  isFocused ? "bg-[#303134]" : "bg-[#4D5156] hover:bg-[#626467]"
-                } `}
-              >
-                <div title="Search" className="flex h-[3rem] ">
-                  <Search className="ml-4 scale-75 mt-3 text-[#9c9898]" />
-                  <input
-                    type="text"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        handleGoogleSearch(search), setSearchQuery(search);
-                      }
-                    }}
-                    value={search}
-                    onChange={(e) => {
-                      setSearch(e.target.value);
-                    }}
-                    className="ml-3 bg-transparent md:w-[30rem] w-[12rem] h-12 focus:outline-none"
-                  />
-                  {search.length > 0 ? (
-                    <div className="flex gap-3">
-                      <button
-                        className="text-[#d2d4d6] font-medium text-xl"
-                        onClick={() => setSearch("")}
-                      >
-                        <X />
-                      </button>
-                      <p className="mt-3 scale-y-150 text-[#444746]">|</p>
-                    </div>
-                  ) : (
-                    <></>
-                  )}
 
-                  <img
-                    onClick={() => routeToMic()}
-                    src="speaker-removebg-preview.png"
-                    className="scale-75 cursor-pointer"
-                    alt="Google Voice"
-                    title="Search by voice"
-                  />
-
-                  <img
-                    onClick={() => setLens(true)}
-                    src="google-lens-removebg-preview.png"
-                    className="scale-75 cursor-pointer"
-                    alt="Google Lens"
-                    title="Search by image"
-                  />
+            <div className="relative lg:col-span-3">
+              <div className="absolute -left-3 top-8 hidden rounded-2xl border border-white/10 bg-slate-950/90 px-4 py-3 text-xs text-slate-300 shadow-xl backdrop-blur lg:block">
+                <div className="flex items-center gap-2">
+                  <Layers3 className="h-4 w-4 text-blue-200" />
+                  Lens-ready
                 </div>
-                {isFocused && (
-                  <div className="relative">
-                    <div className="flex justify-center">
-                      <hr className="w-[95%] border-t-1 border-[#5f6368] font-light" />
+              </div>
+              <div className="absolute -right-3 bottom-10 hidden rounded-2xl border border-white/10 bg-slate-950/90 px-4 py-3 text-xs text-slate-300 shadow-xl backdrop-blur lg:block">
+                <div className="flex items-center gap-2">
+                  <Globe2 className="h-4 w-4 text-blue-200" />
+                  SearchAPI.io
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-white/10 bg-black/25 p-3 shadow-2xl">
+                <div className="rounded-2xl border border-white/10 bg-slate-950/80 p-4">
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-slate-100">
+                        Image intake
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        PNG, JPG, WEBP
+                      </p>
                     </div>
-                    <div className="">
-                      {data.length > 0 ? (
-                        data?.map((item, index) => {
-                          return (
-                            <div
-                              className="flex roboto pl-4 pt-1 gap-2 mt-1 text-[17px] font-semibold cursor-pointer  hover:bg-[#3C4043]"
-                              key={index}
-                            >
-                              <Search className="text-[#9E9E9E] scale-75 font-thin mt-1 " />{" "}
-                              {item.show.name}
+                    <span className="rounded-full border border-blue-200/15 bg-blue-300/10 px-3 py-1 text-xs text-blue-100">
+                      Ready
+                    </span>
+                  </div>
+
+                  <div className="group/dropzone rounded-2xl border border-dashed border-blue-100/20 bg-slate-950/80 p-4 transition hover:border-blue-100/40 hover:bg-slate-950 focus-within:border-blue-200/50">
+                    <div className="grid gap-4 sm:grid-cols-2 sm:items-center">
+                      <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-3 shadow-inner">
+                        <div className="image-preview-frame rounded-xl border border-white/10 bg-slate-900 p-3">
+                          <div className="flex h-full flex-col justify-between rounded-lg bg-black/20 p-3">
+                            <div className="flex items-center justify-between">
+                              <FileImage className="h-5 w-5 text-slate-500" />
+                              <span className="rounded-full bg-blue-300/10 px-2 py-1 text-xs text-blue-100/80">
+                                preview
+                              </span>
                             </div>
-                          );
-                        })
-                      ) : (
-                        <>
-                          <p className="text-[#9E9E9E] pt-4 pl-4">
-                            Trending Searches
-                          </p>
-                          {trendingSearches?.map((item, index) => {
-                            return (
-                              <div
-                                className="flex roboto pl-4 pt-1 gap-2 mt-1 text-[19px] cursor-pointer hover:bg-[#444746]"
-                                key={index}
-                              >
-                                <TrendingUp className="text-[#9E9E9E] mt-1 font-thin " />
-                                {item}
-                              </div>
-                            );
-                          })}
-                        </>
-                      )}
-                      <div className="relative">
-                        <div className="p-4 flex justify-center ">
-                          <button className="bg-[#3C4043] text-[#E8EAED] rounded-md p-2 ml-2 border border-transparent hover:border-[#5f5c5c]">
-                            Google Search
-                          </button>
-                          <button className="bg-[#3C4043] text-[#E8EAED] rounded-md p-2 ml-2 border border-transparent hover:border-[#5f5c5c]">
-                            I'm Feeling Lucky
-                          </button>
+                            <div className="space-y-2">
+                              <div className="h-2 w-3/4 rounded-full bg-slate-600/45" />
+                              <div className="h-2 w-1/2 rounded-full bg-slate-700/45" />
+                            </div>
+                          </div>
                         </div>
                       </div>
-                      <div className="flex justify-end mr-5 mb-1">
-                        <p className="italic cursor-pointer text-[12px] text-[#9E9E9E]">
-                          Report inappropriate predictions
+
+                      <div className="text-center sm:text-left">
+                        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200/15 bg-white/5 text-blue-200 sm:mx-0">
+                          <Upload className="h-6 w-6" />
+                        </div>
+
+                        <Link
+                          href="/googlelens"
+                          className="inline-flex items-center justify-center rounded-2xl bg-blue-500 px-8 py-3.5 text-sm font-semibold text-white shadow-xl outline-none transition hover:-translate-y-0.5 hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-200/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                        >
+                          Upload Image
+                        </Link>
+
+                        <p className="mt-4 text-sm text-slate-400">
+                          Drag & drop or{" "}
+                          <span className="font-medium text-blue-200">
+                            browse
+                          </span>
                         </p>
                       </div>
                     </div>
                   </div>
-                )}
-              </div>
-              {!isFocused ? (
-                <div className="w-full">
-                  <div className="p-4 flex justify-center flex-wrap space-x-2">
-                    <button className="bg-[#303134] text-[#E8EAED] p-2 rounded-md border border-transparent hover:border-[#5f5c5c]">
-                      Google Search
-                    </button>
-                    <button className="bg-[#303134] text-[#E8EAED] p-2 rounded-md border border-transparent hover:border-[#5f5c5c]">
-                      I'm Feeling Lucky
-                    </button>
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                    {pipeline.map((step, index) => (
+                      <div
+                        className="rounded-2xl border border-white/10 bg-white/5 p-3"
+                        key={step}
+                      >
+                        <div className="mb-3 flex items-center justify-between">
+                          <span className="h-1.5 w-1.5 rounded-full bg-blue-200/70" />
+                          <span className="text-xs uppercase tracking-widest text-slate-600">
+                            0{index + 1}
+                          </span>
+                        </div>
+                        <p className="text-xs leading-5 text-slate-300">
+                          {step}
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="flex flex-wrap justify-center mt-4 space-x-2 text-center text-xs">
-                    <p className="text-[#BFBFBF]">Google offered in:</p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      हिन्दी
-                    </p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      বাংলা
-                    </p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      తెలుగు
-                    </p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      मराठी
-                    </p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      தமிழ்
-                    </p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      ગુજરાતી
-                    </p>
-                    <p className="pl-2 text-[#99C3FF] cursor-pointer hover:underline">
-                      ಕನ್ನಡ
-                    </p>
+
+                  <div className="mt-4 grid gap-3 text-sm text-slate-300 sm:grid-cols-2">
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
+                      <Brain className="h-4 w-4 text-blue-200" />
+                      Analyze with TensorFlow.js
+                    </div>
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
+                      <Zap className="h-4 w-4 text-blue-200" />
+                      Find related images with SearchAPI.io
+                    </div>
                   </div>
                 </div>
-              ) : (
-                <></>
-              )}
+              </div>
             </div>
-          )}
+          </div>
         </div>
-      )}
-    </>
+      </div>
+    </section>
+  );
+}
+
+export default function Main() {
+  return (
+    <main className="relative z-10">
+      <HeroSection />
+      <FeaturesSection />
+      <UploadPreview />
+    </main>
   );
 }
