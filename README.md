@@ -1,6 +1,6 @@
 # Google Web Page Clone
 
-A responsive clone of the Google web page built using **Next.js**, **Tailwind CSS**, and **TensorFlow.js**. This project includes additional features such as image analysis and related image generation using TensorFlow.js and SearchAPI.io.
+An responsive clone of the Google web page built using **Next.js**, **Tailwind CSS**, and **TensorFlow.js**. This project includes additional features such as image analysis and related image generation using TensorFlow.js and SearchAPI.io.
 
 ## Features
 
