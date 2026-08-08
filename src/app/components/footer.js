@@ -1,52 +1,15 @@
 export default function Footer() {
-  
   return (
-    <footer className="bg-[#171717]  py-2  bottom-0 w-full fixed">
-      <div className="px-8 py-3 bg-[#171717] border-b border-[#303335]">
-        <p className="text-[#E8E8E8] text-[15px]">India</p>
-      </div>
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-          <div className="flex space-x-6 p-2">
-            <div
-              className="text-[15px] text-[#E8E8E8]  hover:underline"
-              title="Learn about advertising"
-            >
-              Advertising
-            </div>
-            <div
-              className="text-[15px] text-[#E8E8E8]  hover:underline"
-              title="Explore business solutions"
-            >
-              Business
-            </div>
-            <div
-              className="text-[15px] text-[#E8E8E8]  hover:underline"
-              title="Understand how Google Search works"
-            >
-              How Search Works
-            </div>
-          </div>
-          <div className="flex space-x-6 p-2">
-            <div
-              className="text-[15px] text-[#E8E8E8] hover:underline"
-              title="Read our privacy policy"
-            >
-              Privacy
-            </div>
-            <div
-              className="text-[15px] text-[#E8E8E8] hover:underline"
-              title="Review our terms of service"
-            >
-              Terms
-            </div>
-            <div
-              className="text-[15px] text-[#E8E8E8] hover:underline"
-              title="Adjust your settings"
-            >
-              Settings
-            </div>
-          </div>
+    <footer className="relative z-10 border-t border-white/10 bg-black/20">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>SearchVerse. Text, voice, and visual search in one experience.</p>
+        <div className="flex gap-5">
+          <a className="transition hover:text-slate-300" href="#features">
+            Features
+          </a>
+          <a className="transition hover:text-slate-300" href="#visual-search">
+            Visual Search
+          </a>
         </div>
       </div>
     </footer>

@@ -12,7 +12,6 @@ export default function GoogleLensClone() {
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleImageUpload = (e) => {
@@ -28,12 +27,7 @@ export default function GoogleLensClone() {
     }
   };
 
-  const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setCroppedAreaPixels(croppedAreaPixels);
-    getCroppedImage(); //this is the  Analysis of the cropped image automated.
-  }, [image, croppedAreaPixels]);
-
-  const analyzeImage = async (imageToAnalyze) => {
+  const analyzeImage = useCallback(async (imageToAnalyze) => {
     if (!imageToAnalyze) return;
 
     setLoading(true);
@@ -82,35 +76,39 @@ export default function GoogleLensClone() {
       console.error("Error analyzing image:", error);
       setLoading(false);
     }
-  };
+  }, []);
 
-  const getCroppedImage = useCallback(() => {
-    if (!image || !croppedAreaPixels) return;
+  const processCroppedImage = useCallback((cropPixels) => {
+    if (!image || !cropPixels) return;
 
     const canvas = document.createElement("canvas");
     const img = new Image();
     img.src = image;
     img.onload = () => {
       const ctx = canvas.getContext("2d");
-      canvas.width = croppedAreaPixels.width;
-      canvas.height = croppedAreaPixels.height;
+      canvas.width = cropPixels.width;
+      canvas.height = cropPixels.height;
 
       ctx.drawImage(
         img,
-        croppedAreaPixels.x,
-        croppedAreaPixels.y,
-        croppedAreaPixels.width,
-        croppedAreaPixels.height,
+        cropPixels.x,
+        cropPixels.y,
+        cropPixels.width,
+        cropPixels.height,
         0,
         0,
-        croppedAreaPixels.width,
-        croppedAreaPixels.height
+        cropPixels.width,
+        cropPixels.height
       );
 
       const croppedImageData = canvas.toDataURL("image/jpeg");
       analyzeImage(croppedImageData);
     };
-  }, [image, croppedAreaPixels]);
+  }, [analyzeImage, image]);
+
+  const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
+    processCroppedImage(croppedAreaPixels);
+  }, [processCroppedImage]);
 
   return (
     <div className="min-h-screen bg-gray-100 p-4">
